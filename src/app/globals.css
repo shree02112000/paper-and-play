@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { @apply bg-[#FFFDF7] text-ink font-body antialiased; }
+h1, h2, h3, h4 { @apply font-display tracking-tight; }
+::selection { background: #FFE68A; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display font-semibold text-[15px] transition-all duration-200 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lav-200; }
+  .btn-primary { @apply btn bg-brand text-ink shadow-pop hover:bg-brand-dark hover:-translate-y-0.5; }
+  .btn-lav { @apply btn bg-lav-500 text-white shadow-pop hover:bg-lav-700 hover:-translate-y-0.5; }
+  .btn-mint { @apply btn bg-mint-400 text-white shadow-pop hover:bg-mint-500 hover:-translate-y-0.5; }
+  .btn-sky { @apply btn bg-brand text-ink shadow-pop hover:bg-brand-dark hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn bg-white text-ink ring-2 ring-lav-100 hover:ring-lav-300 hover:bg-lav-50; }
+  .btn-amazon { @apply btn bg-[#FFD814] text-[#0F1111] ring-1 ring-[#FCD200] hover:bg-[#F7CA00]; }
+  .btn-sm { @apply px-3.5 py-1.5 text-sm; }
+  .card { @apply rounded-4xl bg-white shadow-soft ring-1 ring-lav-100/70; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold; }
+  .input { @apply w-full rounded-2xl border-2 border-lav-100 bg-white px-4 py-2.5 text-ink placeholder:text-ink-mute focus:border-lav-300 focus:outline-none focus:ring-4 focus:ring-lav-100 transition; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink-soft; }
+  .section-title { @apply font-display text-3xl sm:text-4xl font-bold text-ink; }
+  .pill-tab { @apply rounded-full px-4 py-2 text-sm font-semibold transition; }
+  .pill-on { @apply bg-ink text-white shadow-pop; }
+  .pill-off { @apply bg-white text-ink-soft ring-1 ring-lav-100 hover:bg-lav-50; }
+  .squiggle { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%23F7B718' stroke-width='3'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: bottom; padding-bottom: 10px; }
+  .dots-bg { background-image: radial-gradient(#ECECE7 1.5px, transparent 1.5px); background-size: 22px 22px; }
+  .page-shadow { box-shadow: 0 1px 2px rgba(26,26,26,.08), 0 12px 30px -12px rgba(26,26,26,.2); }
+}
+
+.svg-fit > svg { width: 100%; height: auto; display: block; }
+@media print { header, footer, .no-print { display: none !important; } }
